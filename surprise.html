@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love Sumaira 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top left, #ffb6c1, #ff69b4, #c71585);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 3.5em;
+    background: linear-gradient(45deg, #ff80ab, #ff4081, #f50057, #c51162);
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 6s infinite alternate;
+    margin-bottom: 0.2em;
+  }
+
+  h2 {
+    font-size: 2em;
+    font-weight: 400;
+    background: linear-gradient(45deg, #ffee58, #ff4081, #ff1744, #f50057);
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 5s infinite alternate;
+  }
+
+  p {
+    font-size: 1.2em;
+    color: #fffafc;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeIn 3s ease forwards 2s;
+  }
+
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating hearts animation */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    color: #ff4081;
+    font-size: 20px;
+    opacity: 0.8;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+
+  button {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #c2185b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #ffe3ed;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<h1>Sumaira 💖</h1>
+<h2>Forever Yours, Vasim</h2>
+<p>Every heartbeat whispers your name...  
+You’re my life, my peace, my everything 🌹</p>
+
+<button onclick="window.location.href='home.html'">Back to Home</button>
+
+<script>
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+  heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

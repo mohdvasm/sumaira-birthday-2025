@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #ffb6c1, #ff69b4, #ff1493);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    #countdown {
+      font-size: 2.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 20px 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .birthday-msg {
+      font-size: 3rem;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Confetti effect */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: white;
+      opacity: 0.8;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">🎂 Countdown to My Love's Birthday ❤️</h1>
+  <div id="countdown"></div>
+  <div id="birthdayMessage" class="birthday-msg hidden">
+    🎉 Happy Birthday My Love 💖<br>
+    You are my heart, my world, my forever. 💕
+  </div>
+
+  <script>
+    // Set target time for 12:00 AM IST
+    const now = new Date();
+    const birthday = new Date();
+
+    // Tomorrow's date at midnight (IST)
+    birthday.setDate(now.getDate() + 1);
+    birthday.setHours(0, 0, 0, 0);
+
+    const countdownEl = document.getElementById("countdown");
+    const titleEl = document.getElementById("title");
+    const birthdayMsg = document.getElementById("birthdayMessage");
+
+    function updateCountdown() {
+      const nowIST = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const diff = birthday - nowIST;
+
+      if (diff <= 0) {
+        showBirthdayMessage();
+        return;
+      }
+
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdownEl.textContent = 
+        `${hours.toString().padStart(2, '0')}h : ` + 
+        `${minutes.toString().padStart(2, '0')}m : ` + 
+        `${seconds.toString().padStart(2, '0')}s`;
+    }
+
+    function showBirthdayMessage() {
+      countdownEl.classList.add("hidden");
+      titleEl.classList.add("hidden");
+      birthdayMsg.classList.remove("hidden");
+      startConfetti();
+      clearInterval(timer);
+    }
+
+    function startConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>

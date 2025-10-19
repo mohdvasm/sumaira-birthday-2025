@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #ffb6c1, #ff69b4, #ff1493);
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .card {
+      width: 400px;
+      height: 250px;
+      perspective: 1200px;
+      position: relative;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 2s ease;
+      cursor: pointer;
+    }
+
+    .card.open .card-inner {
+      transform: rotateY(-180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #ff6b81, #ff9a9e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .card-back {
+      background: #fff;
+      color: #e91e63;
+      transform: rotateY(180deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .letter-line {
+      opacity: 0;
+      font-size: 1.1rem;
+      transition: opacity 1.5s ease-in-out;
+      line-height: 1.6;
+    }
+
+    .letter-line.show {
+      opacity: 1;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.5);
+      font-size: 24px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+    }
+
+    /* Music button */
+    #musicBtn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      color: white;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+
+    #musicBtn:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      .card { width: 300px; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="birthdayCard">
+    <div class="card-inner">
+      <div class="card-front">
+        💌 Click to Open
+      </div>
+      <div class="card-back" id="letterContainer">
+        <!-- Letter lines will appear here -->
+      </div>
+    </div>
+  </div>
+
+  <button id="musicBtn">🎵 Play Music</button>
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/23/audio_f2dcf7a76d.mp3?filename=soft-romantic-piano-141369.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const lines = [
+      "My love, ❤️",
+      "On your special day, I just want to tell you...",
+      "You’re not just my wife — you’re my peace, my smile, my world. 💖",
+      "Every moment with you is a dream I never want to wake from.",
+      "Happy Birthday, my forever love. 🎂💫"
+    ];
+
+    const card = document.getElementById("birthdayCard");
+    const letterContainer = document.getElementById("letterContainer");
+    const musicBtn = document.getElementById("musicBtn");
+    const music = document.getElementById("bgMusic");
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = "⏸ Pause Music";
+      } else {
+        music.pause();
+        musicBtn.textContent = "🎵 Play Music";
+      }
+    });
+
+    // Click to open card
+    card.addEventListener("click", () => {
+      card.classList.add("open");
+      showLetter();
+    });
+
+    // Animate letter lines after open
+    function showLetter() {
+      let delay = 1000;
+      lines.forEach((text, i) => {
+        const p = document.createElement("p");
+        p.className = "letter-line";
+        p.textContent = text;
+        letterContainer.appendChild(p);
+        setTimeout(() => p.classList.add("show"), delay);
+        delay += 2500;
+      });
+    }
+
+    // Floating hearts animation
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 20 + Math.random() * 20 + "px";
+      heart.style.animationDuration = 5 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 800);
+  </script>
+
+</body>
+</html>

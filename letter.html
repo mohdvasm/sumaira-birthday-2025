@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Love Letter ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    #letter {
+      font-size: 2rem;
+      text-align: center;
+      max-width: 80%;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    #letter.show {
+      opacity: 1;
+    }
+
+    /* Subtle floating hearts animation */
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.4);
+      font-size: 24px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="letter">Loading...</div>
+
+  <script>
+    // 📝 Your love letter lines here:
+    const lines = [
+      "My dearest love, 💌",
+      "Every day with you feels like a dream I never want to end.",
+      "Your smile lights up my world brighter than the stars above. ✨",
+      "You are my calm in chaos, my forever peace. ❤️",
+      "Today, and always, I just want to say — I love you endlessly."
+    ];
+
+    const displayTime = 3500; // milliseconds each line stays visible
+    const fadeTime = 2000;    // fade in/out duration
+    const letterEl = document.getElementById("letter");
+    let index = 0;
+
+    function showNextLine() {
+      letterEl.classList.remove("show");
+      setTimeout(() => {
+        letterEl.textContent = lines[index];
+        letterEl.classList.add("show");
+      }, fadeTime / 2);
+
+      index++;
+      if (index < lines.length) {
+        setTimeout(showNextLine, displayTime + fadeTime);
+      } else {
+        // Optionally end with final message
+        setTimeout(() => {
+          letterEl.textContent = "Forever yours 💖";
+        }, displayTime + fadeTime);
+      }
+    }
+
+    // Start the animation
+    setTimeout(showNextLine, 1000);
+
+    // Floating hearts animation
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 20 + Math.random() * 20 + "px";
+      heart.style.animationDuration = 5 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 800);
+  </script>
+
+</body>
+</html>

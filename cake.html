@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+<style>
+  body {
+    background: radial-gradient(circle at center, #ffb6c1, #ff69b4, #c71585);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+
+  h1 {
+    color: white;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .cake {
+    position: relative;
+    width: 200px;
+    height: 120px;
+    background: #ff69b4;
+    border-radius: 0 0 100px 100px;
+    box-shadow: 0 10px 0 #e75480;
+    margin-top: 20px;
+  }
+
+  .candle {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background: #fff;
+    top: -40px;
+    border-radius: 5px;
+  }
+
+  .candle::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 2px;
+    width: 6px;
+    height: 10px;
+    background: orange;
+    border-radius: 50%;
+    animation: flicker 0.2s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.5; transform: scale(1.2); }
+  }
+
+  .candle:nth-child(1) { left: 50px; }
+  .candle:nth-child(2) { left: 90px; }
+  .candle:nth-child(3) { left: 130px; }
+
+  button {
+    margin-top: 30px;
+    padding: 12px 24px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #c71585;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #ffebf5;
+    transform: scale(1.05);
+  }
+
+  .confetti {
+    position: absolute;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    border-radius: 50%;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  .message {
+    margin-top: 30px;
+    font-size: 2em;
+    color: white;
+    display: none;
+    animation: fadeIn 2s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎂 Happy Birthday My Love ❤️</h1>
+
+<div class="cake" id="cake">
+  <div class="candle"></div>
+  <div class="candle"></div>
+  <div class="candle"></div>
+</div>
+
+<button id="blow">Blow Candles 💨</button>
+<button id="cut" style="display:none;">Cut the Cake 🍰</button>
+
+<div class="message" id="msg">I Love You Forever 💖</div>
+
+<script>
+const candles = document.querySelectorAll('.candle::before');
+const blowBtn = document.getElementById('blow');
+const cutBtn = document.getElementById('cut');
+const msg = document.getElementById('msg');
+const cake = document.getElementById('cake');
+
+blowBtn.addEventListener('click', () => {
+  document.querySelectorAll('.candle').forEach(c => {
+    const flame = c.querySelector('::before');
+  });
+  const styles = document.createElement('style');
+  styles.innerHTML = `.candle::before { display: none !important; }`;
+  document.head.appendChild(styles);
+
+  blowBtn.style.display = 'none';
+  cutBtn.style.display = 'inline-block';
+});
+
+cutBtn.addEventListener('click', () => {
+  cake.style.transform = 'scaleY(0.5)';
+  cake.style.transition = 'transform 1s ease';
+  cutBtn.style.display = 'none';
+  showConfetti();
+  msg.style.display = 'block';
+});
+
+function showConfetti() {
+  for(let i=0; i<50; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.background = ['#ff1493','#ff69b4','gold','white'][Math.floor(Math.random()*4)];
+    confetti.style.animationDuration = (Math.random()*3+2) + 's';
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
